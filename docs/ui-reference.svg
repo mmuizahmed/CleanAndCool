@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="850" viewBox="0 0 1600 850" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc"><title id="title">Clean &amp; Cool — mobile interface</title><desc id="desc">Four illustrative screens. Explore heat warnings and nearby resources, claim a mission, track bag handover and inspect an award of 190 XP. Locations and data are simulated.</desc>
+<rect x="0" y="0" width="1600" height="850" rx="0" fill="#102F32" stroke="none"/>
+<rect x="28" y="23" width="45" height="45" rx="14" fill="#FFBD48" stroke="none"/>
+<g transform="translate(35 30) scale(1.292)">
+<path d="M3 21L15 9 M6 18C0 5 13 6 21 2C20 16 18 21 6 18Z" fill="none" stroke="#102F32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="88" y="56" font-size="32" fill="#FFFFFF" font-weight="700" text-anchor="start">Clean &amp; Cool</text>
+<text x="318" y="54" font-size="15" fill="#E0F5EA" font-weight="700" text-anchor="start">KARACHI     /     MOBILE DESIGN</text>
+<text x="1570" y="53" font-size="17" fill="#E0F5EA" font-weight="400" text-anchor="end">Illustrative locations, alerts and rewards</text>
+<g transform="translate(32 104)">
+<rect x="-5" y="-5" width="376" height="725" rx="30" fill="#365154" stroke="none"/>
+<rect x="0" y="0" width="366" height="715" rx="26" fill="#F6F8F5" stroke="none"/>
+<rect x="0" y="635" width="366" height="80" rx="26" fill="#FFFFFF" stroke="none"/>
+<rect x="0" y="635" width="366" height="30" rx="0" fill="#FFFFFF" stroke="none"/>
+<path d="M0 635H366" fill="none" stroke="#DDE6E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="642" width="46" height="31" rx="15" fill="#E0F5EA" stroke="none"/>
+<g transform="translate(36 646) scale(0.917)">
+<path d="M4 4L20 4L20 20H4Z M9 14L10 10L16 8L14 14L8 16Z" fill="none" stroke="#006B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="47" y="691" font-size="13" fill="#006B54" font-weight="700" text-anchor="middle">Explore</text>
+<g transform="translate(126 646) scale(0.917)">
+<path d="M4 6H8L10 3H14L16 6H21V20H3V6Z M16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13Z" fill="none" stroke="#536963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="137" y="691" font-size="13" fill="#536963" font-weight="400" text-anchor="middle">Report</text>
+<g transform="translate(216 646) scale(0.917)">
+<path d="M4 8H20L21 21H3Z M8 10V6A4 4 0 0 1 16 6V10" fill="none" stroke="#536963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="227" y="691" font-size="13" fill="#536963" font-weight="400" text-anchor="middle">My work</text>
+<g transform="translate(306 646) scale(0.917)">
+<path d="M6 3H18V9A6 6 0 0 1 6 9Z M6 5H2Q2 11 6 11 M18 5H22Q22 11 18 11 M12 16V21 M8 21H16" fill="none" stroke="#536963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="317" y="691" font-size="13" fill="#536963" font-weight="400" text-anchor="middle">Rewards</text>
+<text x="19" y="40" font-size="17" fill="#102F32" font-weight="700" text-anchor="start">Clean &amp; Cool</text>
+<rect x="264" y="20" width="83" height="27" rx="12" fill="#E4EDE8" stroke="none"/>
+<text x="305" y="38" font-size="11" fill="#536963" font-weight="700" text-anchor="middle">01   DEMO</text>
+<text x="18" y="87" font-size="28" fill="#102F32" font-weight="700" text-anchor="start">Explore Karachi</text>
+<rect x="18" y="106" width="330" height="82" rx="14" fill="#FFE8D2" stroke="none"/>
+<g transform="translate(32 120) scale(1.000)">
+<path d="M8 7V3 M3 9L1 7 M4 14H1 M5 18L3 20 M12 9A6 6 0 0 0 10 20 M16 14V4A2 2 0 0 1 20 4V14A4 4 0 1 1 16 14Z" fill="none" stroke="#A33720" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="67" y="137" font-size="17" fill="#A33720" font-weight="700" text-anchor="start">Heat warning  ·  39°C</text>
+<text x="67" y="159" font-size="14" fill="#A33720" font-weight="400" text-anchor="start">Postpone outdoor work.</text>
+<text x="67" y="176" font-size="12" fill="#A33720" font-weight="400" text-anchor="start">Simulated alert at 14:00 PKT</text>
+<text x="18" y="222" font-size="17" fill="#102F32" font-weight="700" text-anchor="start">Water and shade nearby</text>
+<rect x="18" y="236" width="159" height="96" rx="14" fill="#FFFFFF" stroke="#DDE6E1"/>
+<g transform="translate(31 248) scale(0.875)">
+<path d="M12 2Q4 12 5 15A7 7 0 0 0 19 15Q20 12 12 2Z M9 15L11 18" fill="none" stroke="#006B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="60" y="265" font-size="16" fill="#006B54" font-weight="700" text-anchor="start">Water</text>
+<text x="31" y="293" font-size="16" fill="#102F32" font-weight="700" text-anchor="start">East lobby</text>
+<text x="31" y="315" font-size="12" fill="#536963" font-weight="400" text-anchor="start">60 m  ·  13:55 PKT</text>
+<rect x="189" y="236" width="159" height="96" rx="14" fill="#FFFFFF" stroke="#DDE6E1"/>
+<g transform="translate(202 248) scale(0.875)">
+<path d="M12 2L5 11H8L3 17H21L16 11H19Z M12 17V22" fill="none" stroke="#006B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="231" y="265" font-size="16" fill="#006B54" font-weight="700" text-anchor="start">Shade</text>
+<text x="202" y="293" font-size="16" fill="#102F32" font-weight="700" text-anchor="start">Courtyard</text>
+<text x="202" y="315" font-size="12" fill="#536963" font-weight="400" text-anchor="start">110 m  ·  13:55 PKT</text>
+<text x="18" y="373" font-size="19" fill="#102F32" font-weight="700" text-anchor="start">Nearby missions</text>
+<text x="345" y="373" font-size="14" fill="#006B54" font-weight="700" text-anchor="end">View map</text>
+<rect x="18" y="391" width="330" height="98" rx="15" fill="#FFFFFF" stroke="#DDE6E1"/>
+<rect x="33" y="409" width="45" height="58" rx="11" fill="#FFEED4" stroke="none"/>
+<g transform="translate(43 423) scale(1.083)">
+<path d="M12 22Q4 14 4 9A8 8 0 1 1 20 9Q20 14 12 22Z M15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9" fill="none" stroke="#A33720" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="92" y="421" font-size="17" fill="#102F32" font-weight="700" text-anchor="start">Café courtyard</text>
+<text x="92" y="443" font-size="13" fill="#536963" font-weight="400" text-anchor="start">180 m  ·  Heat warning</text>
+<text x="92" y="468" font-size="13" fill="#A33720" font-weight="700" text-anchor="start">Paused</text>
+<g transform="translate(307 430) scale(0.750)">
+<path d="M4 12H20L13 5 M20 12L13 19" fill="none" stroke="#102F32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="18" y="501" width="330" height="98" rx="15" fill="#FFFFFF" stroke="#DDE6E1"/>
+<rect x="33" y="519" width="45" height="58" rx="11" fill="#E0F5EA" stroke="none"/>
+<g transform="translate(43 533) scale(1.083)">
+<path d="M12 22Q4 14 4 9A8 8 0 1 1 20 9Q20 14 12 22Z M15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9" fill="none" stroke="#006B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="92" y="531" font-size="17" fill="#102F32" font-weight="700" text-anchor="start">Hall entrance</text>
+<text x="92" y="553" font-size="13" fill="#536963" font-weight="400" text-anchor="start">320 m  ·  Awaiting approval</text>
+<text x="92" y="578" font-size="13" fill="#536963" font-weight="700" text-anchor="start">Review</text>
+<g transform="translate(307 540) scale(0.750)">
+<path d="M4 12H20L13 5 M20 12L13 19" fill="none" stroke="#102F32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<g transform="translate(422 104)">
+<rect x="-5" y="-5" width="376" height="725" rx="30" fill="#365154" stroke="none"/>
+<rect x="0" y="0" width="366" height="715" rx="26" fill="#F6F8F5" stroke="none"/>
+<rect x="0" y="635" width="366" height="80" rx="26" fill="#FFFFFF" stroke="none"/>
+<rect x="0" y="635" width="366" height="30" rx="0" fill="#FFFFFF" stroke="none"/>
+<path d="M0 635H366" fill="none" stroke="#DDE6E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="642" width="46" height="31" rx="15" fill="#E0F5EA" stroke="none"/>
+<g transform="translate(36 646) scale(0.917)">
+<path d="M4 4L20 4L20 20H4Z M9 14L10 10L16 8L14 14L8 16Z" fill="none" stroke="#006B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="47" y="691" font-size="13" fill="#006B54" font-weight="700" text-anchor="middle">Explore</text>
+<g transform="translate(126 646) scale(0.917)">
+<path d="M4 6H8L10 3H14L16 6H21V20H3V6Z M16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13Z" fill="none" stroke="#536963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="137" y="691" font-size="13" fill="#536963" font-weight="400" text-anchor="middle">Report</text>
+<g transform="translate(216 646) scale(0.917)">
+<path d="M4 8H20L21 21H3Z M8 10V6A4 4 0 0 1 16 6V10" fill="none" stroke="#536963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="227" y="691" font-size="13" fill="#536963" font-weight="400" text-anchor="middle">My work</text>
+<g transform="translate(306 646) scale(0.917)">
+<path d="M6 3H18V9A6 6 0 0 1 6 9Z M6 5H2Q2 11 6 11 M18 5H22Q22 11 18 11 M12 16V21 M8 21H16" fill="none" stroke="#536963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="317" y="691" font-size="13" fill="#536963" font-weight="400" text-anchor="middle">Rewards</text>
+<g transform="translate(17 24) scale(0.833)">
+<path d="M19 12H4L11 5 M4 12L11 19" fill="none" stroke="#102F32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="46" y="40" font-size="17" fill="#102F32" font-weight="700" text-anchor="start">Mission details</text>
+<rect x="264" y="20" width="83" height="27" rx="12" fill="#E4EDE8" stroke="none"/>
+<text x="305" y="38" font-size="11" fill="#536963" font-weight="700" text-anchor="middle">02   DEMO</text>
+<rect x="18" y="68" width="330" height="138" rx="16" fill="#E0F5EA" stroke="none"/>
+<clipPath id="map"><rect x="18" y="68" width="330" height="138" rx="16"/></clipPath><g clip-path="url(#map)">
+<rect x="17" y="62" width="75" height="42" rx="7" fill="#C3E5D5" stroke="none"/>
+<rect x="17" y="120" width="75" height="42" rx="7" fill="#C3E5D5" stroke="none"/>
+<rect x="17" y="178" width="75" height="42" rx="7" fill="#C3E5D5" stroke="none"/>
+<rect x="106" y="62" width="75" height="42" rx="7" fill="#C3E5D5" stroke="none"/>
+<rect x="106" y="120" width="75" height="42" rx="7" fill="#C3E5D5" stroke="none"/>
+<rect x="106" y="178" width="75" height="42" rx="7" fill="#C3E5D5" stroke="none"/>
+<rect x="195" y="62" width="75" height="42" rx="7" fill="#D1DED6" stroke="none"/>
+<rect x="195" y="120" width="75" height="42" rx="7" fill="#D1DED6" stroke="none"/>
+<rect x="195" y="178" width="75" height="42" rx="7" fill="#D1DED6" stroke="none"/>
+<rect x="284" y="62" width="75" height="42" rx="7" fill="#D1DED6" stroke="none"/>
+<rect x="284" y="120" width="75" height="42" rx="7" fill="#D1DED6" stroke="none"/>
+<rect x="284" y="178" width="75" height="42" rx="7" fill="#D1DED6" stroke="none"/>
+<path d="M6 198L148 146L244 52 M88 60L116 218 M230 213L305 42 M12 132L355 179" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="183" cy="130" r="23" fill="#006B54"/>
+<g transform="translate(170 117) scale(1.083)">
+<path d="M12 22Q4 14 4 9A8 8 0 1 1 20 9Q20 14 12 22Z M15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="29" y="170" width="97" height="26" rx="9" fill="#FFFFFF" stroke="none"/>
+<text x="77" y="187" font-size="12" fill="#536963" font-weight="700" text-anchor="middle">Sample map</text>
+<text x="18" y="246" font-size="25" fill="#102F32" font-weight="700" text-anchor="start">Café courtyard</text>
+<text x="18" y="270" font-size="15" fill="#536963" font-weight="400" text-anchor="start">North Nazimabad  ·  180 m</text>
+<rect x="18" y="287" width="330" height="44" rx="12" fill="#E0F5EA" stroke="none"/>
+<g transform="translate(31 299) scale(0.792)">
+<path d="M4 12L10 18L21 6" fill="none" stroke="#006B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="60" y="314" font-size="14" fill="#006B54" font-weight="700" text-anchor="start">Approved  ·  08:00 PKT  ·  Demo</text>
+<text x="18" y="369" font-size="18" fill="#102F32" font-weight="700" text-anchor="start">Before you start</text>
+<g transform="translate(20 391) scale(0.833)">
+<path d="M4 8H20L21 21H3Z M8 10V6A4 4 0 0 1 16 6V10" fill="none" stroke="#006B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="54" y="404" font-size="15" fill="#102F32" font-weight="700" text-anchor="start">Dry bottles, cans and cardboard</text>
+<text x="54" y="424" font-size="13" fill="#536963" font-weight="400" text-anchor="start">Use your assigned collection bag.</text>
+<g transform="translate(20 444) scale(0.833)">
+<path d="M12 22Q4 14 4 9A8 8 0 1 1 20 9Q20 14 12 22Z M15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9" fill="none" stroke="#006B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="54" y="457" font-size="15" fill="#102F32" font-weight="700" text-anchor="start">Drop-off at the east desk</text>
+<text x="54" y="477" font-size="13" fill="#536963" font-weight="400" text-anchor="start">Organizer confirms handover.</text>
+<g transform="translate(20 497) scale(0.833)">
+<path d="M12 2Q4 12 5 15A7 7 0 0 0 19 15Q20 12 12 2Z M9 15L11 18" fill="none" stroke="#006B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="54" y="510" font-size="15" fill="#102F32" font-weight="700" text-anchor="start">Water 60 m  ·  Shade 110 m</text>
+<text x="54" y="530" font-size="13" fill="#536963" font-weight="400" text-anchor="start">No active heat warning at 08:00.</text>
+<rect x="18" y="561" width="324" height="51" rx="14" fill="#006B54" stroke="none"/>
+<text x="40" y="593" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="start">Claim mission</text>
+<g transform="translate(297 575) scale(1.000)">
+<path d="M4 12H20L13 5 M20 12L13 19" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<g transform="translate(812 104)">
+<rect x="-5" y="-5" width="376" height="725" rx="30" fill="#365154" stroke="none"/>
+<rect x="0" y="0" width="366" height="715" rx="26" fill="#F6F8F5" stroke="none"/>
+<rect x="0" y="635" width="366" height="80" rx="26" fill="#FFFFFF" stroke="none"/>
+<rect x="0" y="635" width="366" height="30" rx="0" fill="#FFFFFF" stroke="none"/>
+<path d="M0 635H366" fill="none" stroke="#DDE6E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(36 646) scale(0.917)">
+<path d="M4 4L20 4L20 20H4Z M9 14L10 10L16 8L14 14L8 16Z" fill="none" stroke="#536963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="47" y="691" font-size="13" fill="#536963" font-weight="400" text-anchor="middle">Explore</text>
+<g transform="translate(126 646) scale(0.917)">
+<path d="M4 6H8L10 3H14L16 6H21V20H3V6Z M16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13Z" fill="none" stroke="#536963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="137" y="691" font-size="13" fill="#536963" font-weight="400" text-anchor="middle">Report</text>
+<rect x="204" y="642" width="46" height="31" rx="15" fill="#E0F5EA" stroke="none"/>
+<g transform="translate(216 646) scale(0.917)">
+<path d="M4 8H20L21 21H3Z M8 10V6A4 4 0 0 1 16 6V10" fill="none" stroke="#006B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="227" y="691" font-size="13" fill="#006B54" font-weight="700" text-anchor="middle">My work</text>
+<g transform="translate(306 646) scale(0.917)">
+<path d="M6 3H18V9A6 6 0 0 1 6 9Z M6 5H2Q2 11 6 11 M18 5H22Q22 11 18 11 M12 16V21 M8 21H16" fill="none" stroke="#536963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="317" y="691" font-size="13" fill="#536963" font-weight="400" text-anchor="middle">Rewards</text>
+<g transform="translate(17 24) scale(0.833)">
+<path d="M19 12H4L11 5 M4 12L11 19" fill="none" stroke="#102F32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="46" y="40" font-size="17" fill="#102F32" font-weight="700" text-anchor="start">My work</text>
+<rect x="264" y="20" width="83" height="27" rx="12" fill="#E4EDE8" stroke="none"/>
+<text x="305" y="38" font-size="11" fill="#536963" font-weight="700" text-anchor="middle">03   DEMO</text>
+<text x="18" y="89" font-size="26" fill="#102F32" font-weight="700" text-anchor="start">My collection bag</text>
+<rect x="18" y="112" width="330" height="116" rx="16" fill="#102F32" stroke="none"/>
+<text x="35" y="142" font-size="12" fill="#E0F5EA" font-weight="700" text-anchor="start">BAG ID</text>
+<text x="35" y="177" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="start">CC-000184</text>
+<text x="35" y="204" font-size="14" fill="#E0F5EA" font-weight="400" text-anchor="start">Café courtyard</text>
+<rect x="268" y="137" width="59" height="60" rx="13" fill="#FFBD48" stroke="none"/>
+<g transform="translate(281 150) scale(1.375)">
+<path d="M4 8H20L21 21H3Z M8 10V6A4 4 0 0 1 16 6V10" fill="none" stroke="#102F32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="18" y="270" font-size="18" fill="#102F32" font-weight="700" text-anchor="start">Bag tracking</text>
+<path d="M36 307V495" fill="none" stroke="#DDE6E1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 307V428" fill="none" stroke="#006B54" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="36" cy="307" r="15" fill="#006B54"/>
+<g transform="translate(26 297) scale(0.833)">
+<path d="M4 12L10 18L21 6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="65" y="308" font-size="16" fill="#102F32" font-weight="700" text-anchor="start">Bag assigned</text>
+<text x="65" y="329" font-size="14" fill="#536963" font-weight="400" text-anchor="start">08:05  ·  Linked to your account</text>
+<circle cx="36" cy="369" r="15" fill="#006B54"/>
+<g transform="translate(26 359) scale(0.833)">
+<path d="M4 12L10 18L21 6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="65" y="370" font-size="16" fill="#102F32" font-weight="700" text-anchor="start">Handed over</text>
+<text x="65" y="391" font-size="14" fill="#536963" font-weight="400" text-anchor="start">08:32  ·  East desk</text>
+<circle cx="36" cy="431" r="15" fill="#FFBD48"/>
+<g transform="translate(26 421) scale(0.833)">
+<path d="M2 16H1V5H14V16H8 M14 9H19L23 13V16H21 M8 17A3 3 0 1 1 2 17A3 3 0 1 1 8 17 M21 17A3 3 0 1 1 15 17A3 3 0 1 1 21 17" fill="none" stroke="#102F32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="65" y="432" font-size="16" fill="#102F32" font-weight="700" text-anchor="start">In transit</text>
+<text x="65" y="453" font-size="14" fill="#536963" font-weight="400" text-anchor="start">08:50  ·  Demo vehicle</text>
+<circle cx="36" cy="493" r="15" fill="#DDE6E1"/>
+<g transform="translate(26 483) scale(0.833)">
+<path d="M4 8H20L21 21H3Z M8 10V6A4 4 0 0 1 16 6V10" fill="none" stroke="#102F32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="65" y="494" font-size="16" fill="#102F32" font-weight="700" text-anchor="start">Weighing and verification</text>
+<text x="65" y="515" font-size="14" fill="#536963" font-weight="400" text-anchor="start">Pending facility receipt</text>
+<rect x="18" y="553" width="330" height="60" rx="13" fill="#E0F5EA" stroke="none"/>
+<text x="34" y="578" font-size="15" fill="#006B54" font-weight="700" text-anchor="start">XP pending</text>
+<text x="34" y="598" font-size="14" fill="#006B54" font-weight="400" text-anchor="start">Only verified material earns points.</text>
+</g>
+<g transform="translate(1202 104)">
+<rect x="-5" y="-5" width="376" height="725" rx="30" fill="#365154" stroke="none"/>
+<rect x="0" y="0" width="366" height="715" rx="26" fill="#F6F8F5" stroke="none"/>
+<rect x="0" y="635" width="366" height="80" rx="26" fill="#FFFFFF" stroke="none"/>
+<rect x="0" y="635" width="366" height="30" rx="0" fill="#FFFFFF" stroke="none"/>
+<path d="M0 635H366" fill="none" stroke="#DDE6E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(36 646) scale(0.917)">
+<path d="M4 4L20 4L20 20H4Z M9 14L10 10L16 8L14 14L8 16Z" fill="none" stroke="#536963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="47" y="691" font-size="13" fill="#536963" font-weight="400" text-anchor="middle">Explore</text>
+<g transform="translate(126 646) scale(0.917)">
+<path d="M4 6H8L10 3H14L16 6H21V20H3V6Z M16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13Z" fill="none" stroke="#536963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="137" y="691" font-size="13" fill="#536963" font-weight="400" text-anchor="middle">Report</text>
+<g transform="translate(216 646) scale(0.917)">
+<path d="M4 8H20L21 21H3Z M8 10V6A4 4 0 0 1 16 6V10" fill="none" stroke="#536963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="227" y="691" font-size="13" fill="#536963" font-weight="400" text-anchor="middle">My work</text>
+<rect x="294" y="642" width="46" height="31" rx="15" fill="#E0F5EA" stroke="none"/>
+<g transform="translate(306 646) scale(0.917)">
+<path d="M6 3H18V9A6 6 0 0 1 6 9Z M6 5H2Q2 11 6 11 M18 5H22Q22 11 18 11 M12 16V21 M8 21H16" fill="none" stroke="#006B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="317" y="691" font-size="13" fill="#006B54" font-weight="700" text-anchor="middle">Rewards</text>
+<g transform="translate(17 24) scale(0.833)">
+<path d="M19 12H4L11 5 M4 12L11 19" fill="none" stroke="#102F32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="46" y="40" font-size="17" fill="#102F32" font-weight="700" text-anchor="start">Rewards</text>
+<rect x="264" y="20" width="83" height="27" rx="12" fill="#E4EDE8" stroke="none"/>
+<text x="305" y="38" font-size="11" fill="#536963" font-weight="700" text-anchor="middle">04   DEMO</text>
+<rect x="18" y="69" width="330" height="160" rx="18" fill="#006B54" stroke="none"/>
+<circle cx="296" cy="112" r="31" fill="#FFBD48"/>
+<g transform="translate(279 95) scale(1.417)">
+<path d="M6 3H18V9A6 6 0 0 1 6 9Z M6 5H2Q2 11 6 11 M18 5H22Q22 11 18 11 M12 16V21 M8 21H16" fill="none" stroke="#102F32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="36" y="104" font-size="13" fill="#E0F5EA" font-weight="700" text-anchor="start">VERIFIED REWARD</text>
+<text x="35" y="163" font-size="46" fill="#FFFFFF" font-weight="700" text-anchor="start">+190 XP</text>
+<text x="36" y="203" font-size="15" fill="#FFFFFF" font-weight="400" text-anchor="start">Bag CC-000184  ·  5 kg accepted</text>
+<text x="18" y="271" font-size="19" fill="#102F32" font-weight="700" text-anchor="start">Weight breakdown</text>
+<rect x="18" y="291" width="330" height="209" rx="14" fill="#FFFFFF" stroke="#DDE6E1"/>
+<text x="32" y="319" font-size="13" fill="#536963" font-weight="700" text-anchor="start">Material</text>
+<text x="189" y="319" font-size="13" fill="#536963" font-weight="700" text-anchor="end">kg</text>
+<text x="266" y="319" font-size="13" fill="#536963" font-weight="700" text-anchor="end">XP/kg</text>
+<text x="332" y="319" font-size="13" fill="#536963" font-weight="700" text-anchor="end">XP</text>
+<path d="M32 332H332" fill="none" stroke="#DDE6E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="359" font-size="15" fill="#102F32" font-weight="400" text-anchor="start">PET</text>
+<text x="189" y="359" font-size="15" fill="#102F32" font-weight="400" text-anchor="end">2.5</text>
+<text x="266" y="359" font-size="15" fill="#102F32" font-weight="400" text-anchor="end">40</text>
+<text x="332" y="359" font-size="15" fill="#102F32" font-weight="700" text-anchor="end">100</text>
+<path d="M32 372H332" fill="none" stroke="#DDE6E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="399" font-size="15" fill="#102F32" font-weight="400" text-anchor="start">Aluminium</text>
+<text x="189" y="399" font-size="15" fill="#102F32" font-weight="400" text-anchor="end">0.5</text>
+<text x="266" y="399" font-size="15" fill="#102F32" font-weight="400" text-anchor="end">100</text>
+<text x="332" y="399" font-size="15" fill="#102F32" font-weight="700" text-anchor="end">50</text>
+<path d="M32 412H332" fill="none" stroke="#DDE6E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="439" font-size="15" fill="#102F32" font-weight="400" text-anchor="start">Cardboard</text>
+<text x="189" y="439" font-size="15" fill="#102F32" font-weight="400" text-anchor="end">2.0</text>
+<text x="266" y="439" font-size="15" fill="#102F32" font-weight="400" text-anchor="end">20</text>
+<text x="332" y="439" font-size="15" fill="#102F32" font-weight="700" text-anchor="end">40</text>
+<path d="M32 452H332" fill="none" stroke="#DDE6E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="479" font-size="15" fill="#006B54" font-weight="700" text-anchor="start">Total</text>
+<text x="189" y="479" font-size="15" fill="#006B54" font-weight="700" text-anchor="end">5.0</text>
+<text x="266" y="479" font-size="15" fill="#006B54" font-weight="700" text-anchor="end"></text>
+<text x="332" y="479" font-size="15" fill="#006B54" font-weight="700" text-anchor="end">190</text>
+<text x="18" y="534" font-size="14" fill="#536963" font-weight="400" text-anchor="start">Demo points only. No cash value.</text>
+<rect x="18" y="561" width="324" height="51" rx="14" fill="#006B54" stroke="none"/>
+<text x="40" y="593" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="start">View reward history</text>
+<g transform="translate(297 575) scale(1.000)">
+<path d="M4 12H20L13 5 M20 12L13 19" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

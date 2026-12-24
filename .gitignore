@@ -1,0 +1,19 @@
+.dart_tool/
+.packages
+.flutter-plugins*
+build/
+coverage/
+.idea/
+.vscode/
+*.iml
+*.jks
+*.keystore
+key.properties
+local.properties
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+# Local runner projects are generated outside this repository.
