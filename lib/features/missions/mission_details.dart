@@ -25,10 +25,12 @@ Widget _photo(String raw, String label, {BoxFit fit = BoxFit.cover}) {
 }
 
 class _Checklist extends StatefulWidget {
-  const _Checklist({required this.action, required this.onConfirm});
+  const _Checklist(
+      {required this.action, required this.onConfirm, this.field = false});
 
   final String action;
   final VoidCallback? onConfirm;
+  final bool field;
 
   @override
   State<_Checklist> createState() => _ChecklistState();
@@ -37,17 +39,52 @@ class _Checklist extends StatefulWidget {
 class _ChecklistState extends State<_Checklist> {
   bool dry = false;
   bool open = false;
+  bool requested = false;
+
+  void _showChecks() {
+    setState(() => requested = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      Scrollable.ensureVisible(
+        context,
+        alignment: .35,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 220),
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Check on site', style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 4),
-        const Text(
-          'Stop for wet, sharp, mixed, smoking, hazardous or unknown waste.',
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+              color: _gold, borderRadius: BorderRadius.circular(20)),
+          child: const Row(children: [
+            Icon(Icons.health_and_safety_outlined,
+                size: 34, color: Color(0xffbe6b00)),
+            SizedBox(width: 10),
+            Expanded(
+                child: Text(
+              'Leave sharp or hazardous items for trained crews. Tell the organizer.',
+              style: TextStyle(fontWeight: FontWeight.w700, height: 1.2),
+            )),
+          ]),
         ),
+        if (widget.field && !requested) ...[
+          const SizedBox(height: 10),
+          FilledButton(
+            onPressed: dry && open ? widget.onConfirm : _showChecks,
+            child: Text(widget.action),
+          ),
+        ],
+        const SizedBox(height: 12),
+        Text('Check on site', style: Theme.of(context).textTheme.titleLarge),
+        const Text('Stop for wet, mixed, smoking or unknown waste.'),
         CheckboxListTile(
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
@@ -62,11 +99,13 @@ class _ChecklistState extends State<_Checklist> {
           onChanged: (value) => setState(() => open = value == true),
           title: const Text('East desk is open and has room'),
         ),
-        const SizedBox(height: 8),
-        FilledButton(
-          onPressed: dry && open ? widget.onConfirm : null,
-          child: Text(widget.action),
-        ),
+        if (!widget.field || requested) ...[
+          const SizedBox(height: 8),
+          FilledButton(
+            onPressed: dry && open ? widget.onConfirm : null,
+            child: Text(widget.action),
+          ),
+        ],
       ],
     );
   }
@@ -186,28 +225,9 @@ class _MissionSheet extends StatelessWidget {
                       if (mode == _Mode.review || r['members'].contains(user))
                         'after',
                     ])
-                      if (r[key] != '') ...[
-                        Text(
-                          key == 'photo' ? 'Before' : 'After',
-                          style: type.titleLarge,
-                        ),
-                        const SizedBox(height: 6),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(20),
-                          child: ColoredBox(
-                            color: AppColors.paper,
-                            child: SizedBox(
-                              height: 170,
-                              child: _photo(
-                                r[key],
-                                key == 'photo' ? 'Before photo' : 'After photo',
-                                fit: BoxFit.contain,
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                      ],
+                      if (r[key] != '')
+                        _proofFrame(
+                            r[key], key == 'photo' ? 'Before' : 'After'),
                     if (mode == _Mode.review) ...[
                       const Divider(),
                       if (pending) ...[
@@ -240,3 +260,37 @@ class _MissionSheet extends StatelessWidget {
     );
   }
 }
+
+Widget _proofFrame(String encoded, String label) => Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(22),
+        child: AspectRatio(
+          aspectRatio: 2,
+          child: Stack(fit: StackFit.expand, children: [
+            ColoredBox(
+              color: AppColors.paper,
+              child: _photo(encoded, '$label photo', fit: BoxFit.contain),
+            ),
+            Positioned(
+                top: 10,
+                left: 10,
+                child: DecoratedBox(
+                  decoration: ShapeDecoration(
+                      color: Colors.black87,
+                      shape: StadiumBorder(
+                          side:
+                              BorderSide(color: Colors.white.withAlpha(165)))),
+                  child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 5, horizontal: 14),
+                      child: Text(label,
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900))),
+                )),
+          ]),
+        ),
+      ),
+    );

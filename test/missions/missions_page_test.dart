@@ -38,6 +38,7 @@ void main() {
   Future<void> show(
     WidgetTester tester, {
     Future<String?> Function(ImageSource)? pick,
+    VoidCallback? openCircle,
     double scale = 1,
     Size size = const Size(360, 740),
   }) async {
@@ -58,6 +59,7 @@ void main() {
             store: store,
             go: tabs.add,
             pickPhoto: pick ?? (_) async => photo,
+            openCircle: openCircle,
           ),
         ),
       ),
@@ -165,6 +167,9 @@ void main() {
       expect(store.reports.first['status'], 'claimed');
       await expectLater(store.done(id, ''), throwsStateError);
       await tap(tester, 'Gallery');
+      expect(find.text('Cleanup proof'), findsOneWidget);
+      expect(find.text('Before'), findsOneWidget);
+      expect(find.text('After'), findsOneWidget);
       await tap(tester, 'Mark done', twice: true);
       expect(find.text('Done · awaiting review'), findsOneWidget);
       expect(store.reports.first['after'], photo);
@@ -173,6 +178,9 @@ void main() {
       expect(find.text('After'), findsOneWidget);
       await tap(tester, 'Verify site');
       expect(find.text('Site verified'), findsOneWidget);
+      expect(find.text('Mission complete!'), findsOneWidget);
+      expect(find.text('XP pending'), findsOneWidget);
+      expect(find.text('0 XP total'), findsOneWidget);
       expect(store.xp, 0);
       expect(store.bags.single['status'], 'issued');
       expect(find.text('2 volunteers · 0 of 1 weighed'), findsOneWidget);
@@ -189,6 +197,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('5 kg accepted'), findsOneWidget);
+      expect(find.text('+190 XP'), findsOneWidget);
       expect(find.text('Weighing pending'), findsNothing);
       await store.switchUser('sara');
       await tester.pumpAndSettle();
@@ -283,9 +292,40 @@ void main() {
     await store.switchUser('sara');
     await tester.pumpAndSettle();
     expect(find.text('Team result'), findsNothing);
+    expect(find.text('Mission complete!'), findsNothing);
+    expect(find.text('Site recheck'), findsOneWidget);
     await tester.tap(find.byTooltip('Mission details'));
     await tester.pumpAndSettle();
     expect(find.text('After'), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  scenario('Park artwork is illustrative and does not become evidence',
+      (tester) async {
+    store = Store(parkDemo: true);
+    await store.reset();
+    await store.setHot(false);
+    var openedCircle = false;
+    await show(tester, openCircle: () => openedCircle = true);
+    expect(find.text('Frere Hall Garden'), findsOneWidget);
+    expect(find.text('Water 80 m'), findsOneWidget);
+    expect(find.text('Shade 30 m'), findsOneWidget);
+    await tap(tester, 'Claim mission');
+    expect(store.reports.first['status'], 'open');
+    await checks(tester);
+    await tap(tester, 'Claim mission');
+    await tap(tester, 'Gallery');
+    expect(find.text('Demo site · no before photo'), findsOneWidget);
+    expect(find.text('Before'), findsNothing);
+    await tap(tester, 'Mark done');
+    await tap(tester, 'Demo reviewer');
+    await tap(tester, 'Verify site');
+    expect(find.text('No bag assigned'), findsOneWidget);
+    expect(find.text('1 day in a row'), findsOneWidget);
+    await tap(tester, 'Open Circle');
+    expect(openedCircle, isTrue);
+    await tap(tester, 'Back to map');
+    expect(tabs, [0]);
+    expect(store.xp, 0);
   });
 }

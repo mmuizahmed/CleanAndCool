@@ -12,7 +12,7 @@ void main() {
       '360px rehearsal through all tabs, dated streak, bag receipt, second-adult recheck',
       (t) async {
     SharedPreferences.setMockInitialValues({});
-    final store = Store();
+    final store = Store(parkDemo: true);
     await store.load();
     t.view.devicePixelRatio = 1;
     t.view.physicalSize = const Size(360, 740);
@@ -37,7 +37,7 @@ void main() {
     }
 
     Future<void> tab(int index) async {
-      await t.tap(find.byType(NavigationDestination).at(index));
+      await t.tap(find.byKey(ValueKey('tab-$index')));
       await t.pumpAndSettle();
     }
 
@@ -58,6 +58,13 @@ void main() {
       await tap('East desk is open and has room');
     }
 
+    expect(find.text('Frere Hall Garden'), findsOneWidget);
+    await tap('Water');
+    expect(find.text('Garden gate · 80 m'), findsOneWidget);
+    await tap('Back to map');
+    await tab(4);
+    expect(find.text('My Circle'), findsOneWidget);
+    await tab(0);
     await menu('End demo heat alert');
     expect(store.hot, isFalse);
     await tab(1);
@@ -76,7 +83,7 @@ void main() {
     await tap('Get my bag');
     await type(find.byType(TextField), 'CC-000184');
     await tap('Assign bag');
-    expect(store.bags.single['reportId'], 'r2');
+    expect(store.bags.single['reportId'], 'r3');
     await tab(2);
     await tap('Gallery');
     await tap('Mark done');
@@ -89,6 +96,8 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('1-day streak'), findsOneWidget);
     await tap('Got it');
+    await tap('Open Circle');
+    expect(find.text('My Circle'), findsOneWidget);
     await tab(3);
     await tap('Demo board');
     await type(find.byType(TextField), 'CC-000184');
@@ -126,9 +135,9 @@ void main() {
     await t.pumpAndSettle();
     await tap('View recheck');
     expect(find.text('Save recheck'), findsNothing);
-    final next = Store();
+    final next = Store(parkDemo: true);
     await next.load();
-    expect(next.recheck('r2')!.litterCount, 3);
+    expect(next.recheck('r3')!.litterCount, 3);
     await next.switchUser('muiz');
     expect(next.streak, 1);
     expect(next.xp, 190);

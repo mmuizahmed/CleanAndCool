@@ -41,9 +41,13 @@ class _RewardsPageState extends State<RewardsPage> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              Text('Rewards', style: Theme.of(context).textTheme.headlineSmall),
+              Text('Profile',
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      fontSize: 34,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: -1.4)),
               _Panel(
-                color: AppColors.saffron,
+                color: AppColors.mint,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 14,
                   vertical: 8,
@@ -51,7 +55,11 @@ class _RewardsPageState extends State<RewardsPage> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.stars_rounded, size: 22),
+                    Image.asset('lib/core/art/coin.png',
+                        width: 25,
+                        height: 25,
+                        cacheWidth: 80,
+                        excludeFromSemantics: true),
                     const SizedBox(width: 6),
                     Text(
                       '${store.xp} XP',
@@ -70,7 +78,7 @@ class _RewardsPageState extends State<RewardsPage> {
             style: SegmentedButton.styleFrom(
               backgroundColor: Colors.white,
               foregroundColor: AppColors.ink,
-              selectedBackgroundColor: AppColors.ink,
+              selectedBackgroundColor: AppColors.teal,
               selectedForegroundColor: Colors.white,
               minimumSize: const Size(48, 48),
               textStyle: const TextStyle(fontWeight: FontWeight.w700),

@@ -7,7 +7,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Treat the exposed maps as read-only and await actions to catch StateError.
 /// Pass small image references or compressed thumbnails only. No personal data.
 class Store extends ChangeNotifier {
-  Store({DateTime Function()? now}) : _now = now ?? DateTime.now;
+  Store({DateTime Function()? now, this.parkDemo = false})
+      : _now = now ?? DateTime.now;
+  final bool parkDemo;
   final DateTime Function() _now;
   static const _key = 'clean_cool_demo_v1';
   final List<Map<String, dynamic>> reports = [];
@@ -206,6 +208,18 @@ class Store extends ChangeNotifier {
         'after': '',
         'createdAt': DateTime.now().toUtc().toIso8601String(),
       });
+    if (parkDemo) {
+      reports.insert(0, {
+        ...reports.single,
+        'id': 'r2',
+        'title': 'Frere Hall Garden',
+        'lat': 24.847,
+        'lng': 67.033,
+        'note':
+            'Karachi · Park cleanup · Staged dry cups and bottles · East desk drop-off',
+        'members': <String>[],
+      });
+    }
     await _save();
   }
 

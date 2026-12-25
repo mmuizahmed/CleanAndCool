@@ -91,7 +91,7 @@ class _MyBagsState extends State<_MyBags> {
             FilledButton.icon(
               onPressed: () => widget.go(2),
               icon: const Icon(Icons.arrow_forward_rounded),
-              label: const Text('Go to My work'),
+              label: const Text('Go to Missions'),
             ),
           ],
         ),
@@ -204,7 +204,7 @@ class _MyBagsState extends State<_MyBags> {
                 store.focusMission(bag['reportId'] as String);
                 widget.go(2);
               },
-              child: const Text('Back to My work'),
+              child: const Text('Back to Missions'),
             ),
           ],
         ],

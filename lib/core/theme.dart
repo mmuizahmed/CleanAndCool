@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   AppColors._();
-  static const ink = Color(0xff15161a);
-  static const teal = Color(0xff17191f);
-  static const mint = Color(0xfffffac3);
-  static const saffron = Color(0xfffffc00);
-  static const paper = Color(0xfff5f6f8);
+  static const ink = Color(0xff061410);
+  static const teal = Color(0xff006e37);
+  static const mint = Color(0xffdef9eb);
+  static const saffron = Color(0xffdaff00);
+  static const paper = Color(0xfffbfdfc);
   static const alert = Color(0xffaa301e);
   static const muted = Color(0xff5b606c);
   static const line = Color(0xffe5e7eb);
@@ -30,34 +30,37 @@ ThemeData buildTheme() {
     outlineVariant: AppColors.line,
     surfaceTint: Colors.transparent,
   );
-  final base = ThemeData(useMaterial3: true, colorScheme: scheme);
+  final base =
+      ThemeData(useMaterial3: true, colorScheme: scheme, fontFamily: 'Outfit');
   return base.copyWith(
     scaffoldBackgroundColor: AppColors.paper,
-    textTheme: base.textTheme.copyWith(
-      headlineSmall: const TextStyle(
-          color: AppColors.ink,
-          fontWeight: FontWeight.w900,
-          fontSize: 28,
-          height: 1.2,
-          letterSpacing: -.9),
-      titleLarge: const TextStyle(
-          color: AppColors.ink,
-          fontWeight: FontWeight.w800,
-          fontSize: 18,
-          height: 1.28,
-          letterSpacing: -.3),
-      titleMedium: const TextStyle(
-          color: AppColors.ink,
-          fontWeight: FontWeight.w700,
-          fontSize: 16,
-          height: 1.32),
-      bodyMedium:
-          const TextStyle(color: AppColors.ink, fontSize: 14, height: 1.4),
-      bodySmall:
-          const TextStyle(color: AppColors.muted, fontSize: 13, height: 1.35),
-      labelLarge: const TextStyle(
-          color: AppColors.ink, fontSize: 14, fontWeight: FontWeight.w700),
-    ),
+    textTheme: base.textTheme
+        .copyWith(
+          headlineSmall: const TextStyle(
+              color: AppColors.ink,
+              fontWeight: FontWeight.w900,
+              fontSize: 28,
+              height: 1.2,
+              letterSpacing: -.9),
+          titleLarge: const TextStyle(
+              color: AppColors.ink,
+              fontWeight: FontWeight.w800,
+              fontSize: 18,
+              height: 1.28,
+              letterSpacing: -.3),
+          titleMedium: const TextStyle(
+              color: AppColors.ink,
+              fontWeight: FontWeight.w700,
+              fontSize: 16,
+              height: 1.32),
+          bodyMedium:
+              const TextStyle(color: AppColors.ink, fontSize: 14, height: 1.4),
+          bodySmall: const TextStyle(
+              color: AppColors.muted, fontSize: 13, height: 1.35),
+          labelLarge: const TextStyle(
+              color: AppColors.ink, fontSize: 14, fontWeight: FontWeight.w700),
+        )
+        .apply(fontFamily: 'Outfit'),
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.paper,
       elevation: 0,
@@ -94,7 +97,8 @@ ThemeData buildTheme() {
         backgroundColor: AppColors.saffron,
         minimumSize: const Size(48, 52),
         shape: const StadiumBorder(),
-        textStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+        textStyle: const TextStyle(
+            fontFamily: 'Outfit', fontWeight: FontWeight.w900, fontSize: 18),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(

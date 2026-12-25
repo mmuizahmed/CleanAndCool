@@ -8,7 +8,24 @@ class _Place {
   final Color color;
 }
 
-const _places = [
+const _parkPlaces = [
+  _Place(
+      'Water',
+      'Garden gate',
+      '80 m',
+      Icons.water_drop_rounded,
+      Color(0xff138be8),
+      'Follow the sample path toward the garden gate. Look for the refill desk beside the benches.'),
+  _Place(
+      'Shade',
+      'Garden canopy',
+      '30 m',
+      Icons.park_rounded,
+      Color(0xff008747),
+      'Follow the right-hand path from the lawn to the shaded benches under the trees.'),
+];
+
+const _cafePlaces = [
   _Place(
       'Water',
       'East lobby',
@@ -51,9 +68,9 @@ class _ResourceCard extends StatelessWidget {
       ]));
 }
 
-bool _inVenue(Map<String, dynamic> r) =>
-    (r['lat'] - 24.943).abs() <= .001001 &&
-    (r['lng'] - 67.045).abs() <= .002001;
+bool _inVenue(Map<String, dynamic> r, Store store) =>
+    (r['lat'] - (store.parkDemo ? 24.847 : 24.943)).abs() <= .001001 &&
+    (r['lng'] - (store.parkDemo ? 67.033 : 67.045)).abs() <= .002001;
 
 (String, Color, IconData) _status(Map<String, dynamic> r, Store store) {
   if (store.isStopped(r['id']))
@@ -127,8 +144,8 @@ class _NearbyState extends State<_Nearby> {
       builder: (context, _) {
         final results =
             widget.store.reports.where((r) => matches(r['title'])).toList();
-        final places =
-            _places.where((p) => matches(p.label) || matches(p.name));
+        final places = (widget.store.parkDemo ? _parkPlaces : _cafePlaces)
+            .where((p) => matches(p.label) || matches(p.name));
         return SafeArea(
             child: Padding(
                 padding: EdgeInsets.only(

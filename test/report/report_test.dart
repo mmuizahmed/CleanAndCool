@@ -100,6 +100,46 @@ Future<void> _enter(WidgetTester tester, int index, String value) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  testWidgets(
+      'park preview stays out of evidence and After opens the lead mission',
+      (tester) async {
+    final store = Store(parkDemo: true);
+    final tabs = <int>[];
+    final sources = <ImageSource>[];
+    await _mount(
+      tester,
+      store,
+      go: tabs.add,
+      pick: (source) async {
+        sources.add(source);
+        return null;
+      },
+    );
+    expect(find.text('SaafCircle'), findsOneWidget);
+    expect(find.text('Demo preview'), findsOneWidget);
+    expect(sources, isEmpty);
+    await tester.tap(find.byTooltip('Quick tips'));
+    await tester.pumpAndSettle();
+    await _tap(tester, 'Got it');
+    await _tap(tester, 'Before');
+    expect(sources, [ImageSource.camera]);
+    await _tap(tester, 'Frere Hall, Karachi');
+    final map = tester.widget<SamplePinMap>(find.byType(SamplePinMap));
+    expect(map.center, parkPin);
+    expect(map.pin, parkPin);
+    await _tap(tester, 'Confirm this pin');
+    await _enter(tester, 2, 'Park');
+    await _tap(tester, 'Submit report');
+    expect(store.reports, hasLength(2));
+    expect(find.text('Add a photo to submit.'), findsOneWidget);
+    expect(tabs, isEmpty);
+    await store.setHot(false);
+    await store.claim('r2');
+    await _tap(tester, 'After');
+    expect(tabs, [2]);
+    expect(store.focusedMissionId, 'r2');
+  });
+
   testWidgets('cancel, denied camera and oversized retake keep the draft', (
     tester,
   ) async {

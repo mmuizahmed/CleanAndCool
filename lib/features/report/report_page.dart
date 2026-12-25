@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../core/evidence.dart';
 import '../../core/store.dart';
 import '../../core/theme.dart';
+import 'camera_preview.dart';
 import 'photo_stage.dart';
 import 'report_location.dart';
 import 'suggestions.dart';
@@ -39,14 +40,17 @@ class _ReportPageState extends State<ReportPage> {
   final _scroll = ScrollController();
   final _title = TextEditingController();
   final _note = TextEditingController();
-  final _lat = TextEditingController(text: samplePin.lat.toString());
-  final _lng = TextEditingController(text: samplePin.lng.toString());
+  Pin get _center => widget.store.parkDemo ? parkPin : samplePin;
+  String get _venue =>
+      widget.store.parkDemo ? 'Frere Hall, Karachi' : 'Café courtyard';
+  late final _lat = TextEditingController(text: _center.lat.toString());
+  late final _lng = TextEditingController(text: _center.lng.toString());
   final _map = GlobalKey();
   final _landmark = GlobalKey();
   _Task? _task;
   _Task? _failed;
   String _error = '';
-  String _source = 'Sample pin · Café courtyard';
+  late String _source = 'Sample pin · $_venue';
   bool _confirmed = false;
   bool _attempted = false;
   String _photo = '';
@@ -103,6 +107,7 @@ class _ReportPageState extends State<ReportPage> {
   }
 
   void _replacePhoto(String photo) {
+    _scroll.jumpTo(0);
     _preview = photo.isEmpty ? null : base64Decode(photo);
     _photo = photo;
     _ai = '';
@@ -199,14 +204,13 @@ class _ReportPageState extends State<ReportPage> {
       if (!widget.store.reports.any(
         (r) => r['id'] == id && r['status'] == 'pending',
       )) {
-        throw StateError('Report changed. Check My work before retrying.');
+        throw StateError('Report changed. Check Missions before retrying.');
       }
       _title.clear();
       _note.clear();
-      _setPin(samplePin, 'Sample pin · Café courtyard');
+      _setPin(_center, 'Sample pin · $_venue');
       _attempted = false;
       _replacePhoto('');
-      _scroll.jumpTo(0);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Saved · waiting for review')),
       );
@@ -249,30 +253,77 @@ class _ReportPageState extends State<ReportPage> {
     );
   }
 
+  void _after() {
+    final store = widget.store;
+    final mission = store.reports
+        .where((r) => r['status'] == 'claimed' && r['lead'] == store.userId)
+        .firstOrNull;
+    if (mission != null) {
+      store.focusMission(mission['id'] as String);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Claim a mission to add an after photo.')),
+      );
+    }
+    widget.go(2);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final preview = _preview;
+    return LayoutBuilder(
+        builder: (context, bounds) => SingleChildScrollView(
+              controller: _scroll,
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (preview == null)
+                    SizedBox(
+                      height: bounds.maxHeight.clamp(470.0, double.infinity),
+                      child: CameraPreview(
+                        userId: widget.store.userId,
+                        pin: _pin == _center ? _venue : _source,
+                        onPick: _ready ? _pick : null,
+                        onPin: () => Scrollable.ensureVisible(
+                            _map.currentContext!,
+                            duration: const Duration(milliseconds: 220)),
+                        onProfile: () => widget.go(3),
+                        onMissions: () => widget.go(2),
+                        onAfter: _after,
+                        loading: _task == _Task.photo,
+                        error: _failed == _Task.photo
+                            ? _error
+                            : _attempted
+                                ? 'Add a photo to submit.'
+                                : null,
+                      ),
+                    )
+                  else
+                    PhotoStage(
+                      preview: preview,
+                      loading: _task == _Task.photo,
+                      onPick: _ready ? _pick : null,
+                      onRemove: _ready
+                          ? () => setState(() => _replacePhoto(''))
+                          : null,
+                    ),
+                  _details(context),
+                ],
+              ),
+            ));
+  }
+
+  Widget _details(BuildContext context) {
     final theme = Theme.of(context).textTheme;
     final lat = _coordinateField(_lat, 'Latitude', 90);
     final lng = _coordinateField(_lng, 'Longitude', 180);
-    return SingleChildScrollView(
-      controller: _scroll,
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+    return Padding(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Snap a report', style: theme.headlineSmall),
-          const SizedBox(height: 14),
-          PhotoStage(
-            preview: _preview,
-            loading: _task == _Task.photo,
-            onPick: _ready ? _pick : null,
-            onRemove: _ready ? () => setState(() => _replacePhoto('')) : null,
-          ),
-          if (_failed == _Task.photo)
-            _message(_error)
-          else if (_attempted && _photo.isEmpty)
-            _message('Add a photo to submit.'),
+          if (_photo.isNotEmpty && _failed == _Task.photo) _message(_error),
           if (_photo.isNotEmpty) ...[
             const SizedBox(height: 8),
             if (!widget.suggestions.available || _analysisUnavailable)
@@ -316,6 +367,7 @@ class _ReportPageState extends State<ReportPage> {
           const SizedBox(height: 4),
           SamplePinMap(
             pin: _pin,
+            center: _center,
             onSelect: _ready
                 ? (pin) => setState(() => _setPin(pin, 'Sample map pin'))
                 : null,

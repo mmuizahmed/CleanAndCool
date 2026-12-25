@@ -103,13 +103,14 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   testWidgets(
-    'Empty state links to My work, hot and stopped sites block issue',
+    'Empty state links to Missions, hot and stopped sites block issue',
     (tester) async {
       final store = Store();
       await store.load();
       var destination = -1;
       await _open(tester, store, go: (tab) => destination = tab, scale: 1.35);
-      await _tap(tester, 'Go to My work');
+      expect(find.text('Profile'), findsOneWidget);
+      await _tap(tester, 'Go to Missions');
       expect(destination, 2);
 
       await store.setHot(false);
@@ -181,7 +182,7 @@ void main() {
   );
 
   testWidgets(
-    'My work opens the selected mission even with previous bags and keyboard open',
+    'Missions opens the selected mission even with previous bags and keyboard open',
     (tester) async {
       final store = await _started();
       final other = await store.report(
@@ -218,7 +219,7 @@ void main() {
       expect(store.bags.last['reportId'], 'r1');
       expect(store.bags.length, 3);
       expect(find.text('CC-000186'), findsOneWidget);
-      await _tap(tester, 'Back to My work');
+      await _tap(tester, 'Back to Missions');
       expect(destination, 2);
       expect(store.focusedMissionId, 'r1');
       expect(tester.takeException(), isNull);

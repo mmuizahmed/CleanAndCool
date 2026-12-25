@@ -3,39 +3,46 @@ import 'package:flutter/material.dart';
 import 'store.dart';
 import 'theme.dart';
 
+void showStreak(BuildContext context, Store store) {
+  showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (_) => ListenableBuilder(
+        listenable: store, builder: (context, _) => _Calendar(store: store)),
+  );
+}
+
 class StreakButton extends StatelessWidget {
   const StreakButton({super.key, required this.store});
   final Store store;
 
   @override
-  Widget build(BuildContext context) {
-    final days = store.streak;
-    return Tooltip(
-      message: 'Your cleanup streak',
-      child: ActionChip(
-        elevation: 2,
-        shadowColor: Colors.black38,
-        avatar: const Icon(Icons.local_fire_department_rounded,
-            color: Color(0xffff5e18), size: 24),
-        backgroundColor: Colors.white,
-        side: BorderSide.none,
-        shape: const StadiumBorder(),
-        label: Text('$days',
-            semanticsLabel: '$days day streak',
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
-        onPressed: () => showModalBottomSheet<void>(
-            context: context,
-            showDragHandle: true,
-            isScrollControlled: true,
-            useSafeArea: true,
-            builder: (_) => ListenableBuilder(
-                listenable: store,
-                builder: (context, _) => _calendar(context))),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Tooltip(
+        message: 'Your cleanup streak',
+        child: TextButton.icon(
+          onPressed: () => showStreak(context, store),
+          icon: Image.asset('lib/core/art/fire.png',
+              width: 27,
+              height: 30,
+              cacheWidth: 100,
+              excludeFromSemantics: true),
+          label: Text('${store.streak}',
+              semanticsLabel: '${store.streak} day streak',
+              style:
+                  const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
+          style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 6)),
+        ),
+      );
+}
 
-  Widget _calendar(BuildContext context) {
+class _Calendar extends StatelessWidget {
+  const _Calendar({required this.store});
+  final Store store;
+  @override
+  Widget build(BuildContext context) {
     final today = store.today;
     final days = store.activeDays;
     final count = store.streak;
@@ -44,8 +51,7 @@ class StreakButton extends StatelessWidget {
         child: SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(22, 0, 22, 24),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const Icon(Icons.local_fire_department_rounded,
-            color: Color(0xffff5e18), size: 64),
+        Image.asset('lib/core/art/fire.png', height: 72, cacheHeight: 220),
         Text('$count-day streak',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.headlineSmall),

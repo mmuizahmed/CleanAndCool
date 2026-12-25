@@ -9,6 +9,7 @@ import 'core/store.dart';
 import 'core/streak.dart';
 import 'core/theme.dart';
 import 'core/volunteer_avatar.dart';
+import 'features/circle/circle_page.dart';
 import 'features/explore/explore_page.dart';
 import 'features/missions/missions_page.dart';
 import 'features/report/report_page.dart';
@@ -16,7 +17,7 @@ import 'features/rewards/rewards_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final store = Store();
+  final store = Store(parkDemo: true);
   try {
     await store.load();
     runApp(CleanAndCoolApp(store: store));
@@ -147,7 +148,7 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
   }
 
   void go(int index, {bool fromMission = false}) {
-    if (!mounted || index < 0 || index >= 4) return;
+    if (!mounted || index < 0 || index > 4) return;
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       if (fromMission && index == 3) _bagView++;
@@ -258,147 +259,277 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
             ? 'Saved'
             : 'Local only';
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      child: Row(children: [
-        PopupMenuButton<_Demo>(
-          tooltip: 'Demo controls',
-          onSelected: _demo,
-          position: PopupMenuPosition.under,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          itemBuilder: (_) => [
-            PopupMenuItem(
-                enabled: false, child: Text('Demo · $active · $status')),
-            const PopupMenuItem(
-                value: _Demo.muiz, child: Text('Switch to Muiz (adult)')),
-            const PopupMenuItem(
-                value: _Demo.sara, child: Text('Switch to Sara (adult)')),
-            PopupMenuItem(
-                value: _Demo.heat,
-                child: Text(
-                    store.hot ? 'End demo heat alert' : 'Simulate heat alert')),
-            const PopupMenuDivider(),
-            PopupMenuItem(
-                enabled: _sync.configured,
-                value: _Demo.save,
-                child: const Text('Save demo')),
-            PopupMenuItem(
-                enabled: _sync.configured,
-                value: _Demo.restore,
-                child: const Text('Restore demo')),
-            if (!_sync.configured)
-              const PopupMenuItem(
-                  enabled: false, child: Text('Service not configured')),
-            const PopupMenuDivider(),
-            const PopupMenuItem(
-                value: _Demo.reset, child: Text('Reset demo data')),
-          ],
-          child: Material(
-              color: Colors.white,
-              shape: const StadiumBorder(),
-              elevation: 2,
-              shadowColor: Colors.black38,
-              child: Padding(
-                  padding: const EdgeInsets.fromLTRB(3, 3, 6, 3),
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    VolunteerAvatar(userId: store.userId, size: 42),
-                    const Icon(Icons.expand_more_rounded, size: 18),
-                  ]))),
-        ),
-        Expanded(
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text(_index == 0 ? 'Karachi' : 'Clean & Cool',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                  fontSize: 19,
-                  fontWeight: FontWeight.w900,
-                  height: 1.12,
-                  shadows: [Shadow(color: Colors.white, blurRadius: 6)])),
-          Text('Demo · $active',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  shadows: [Shadow(color: Colors.white, blurRadius: 6)])),
-        ])),
-        StreakButton(store: store),
-      ]),
-    );
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+        child: Material(
+            shape: const StadiumBorder(),
+            color: Colors.white,
+            elevation: 5,
+            shadowColor: Colors.black38,
+            child: Padding(
+                padding: const EdgeInsets.fromLTRB(3, 3, 12, 3),
+                child: Row(children: [
+                  PopupMenuButton<_Demo>(
+                      tooltip: 'Demo controls',
+                      onSelected: _demo,
+                      position: PopupMenuPosition.under,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20)),
+                      itemBuilder: (_) => [
+                            PopupMenuItem(
+                                enabled: false,
+                                child: Text('Demo · $active · $status')),
+                            const PopupMenuItem(
+                                value: _Demo.muiz,
+                                child: Text('Switch to Muiz (adult)')),
+                            const PopupMenuItem(
+                                value: _Demo.sara,
+                                child: Text('Switch to Sara (adult)')),
+                            PopupMenuItem(
+                                value: _Demo.heat,
+                                child: Text(store.hot
+                                    ? 'End demo heat alert'
+                                    : 'Simulate heat alert')),
+                            const PopupMenuDivider(),
+                            PopupMenuItem(
+                                enabled: _sync.configured,
+                                value: _Demo.save,
+                                child: const Text('Save demo')),
+                            PopupMenuItem(
+                                enabled: _sync.configured,
+                                value: _Demo.restore,
+                                child: const Text('Restore demo')),
+                            if (!_sync.configured)
+                              const PopupMenuItem(
+                                  enabled: false,
+                                  child: Text('Service not configured')),
+                            const PopupMenuDivider(),
+                            const PopupMenuItem(
+                                value: _Demo.reset,
+                                child: Text('Reset demo data')),
+                          ],
+                      child: Stack(children: [
+                        VolunteerAvatar(userId: store.userId, size: 54),
+                        const Positioned(
+                            right: 0,
+                            bottom: 0,
+                            child: CircleAvatar(
+                                radius: 9,
+                                backgroundColor: Colors.white,
+                                child: Icon(Icons.expand_more_rounded,
+                                    size: 17, color: AppColors.ink))),
+                      ])),
+                  const SizedBox(width: 10),
+                  Expanded(
+                      child: InkWell(
+                    onTap: () => go(3),
+                    child: Tooltip(
+                        message: 'One level per 250 XP · View Profile',
+                        child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 6),
+                            child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text(
+                                          'Lv. ${1 + store.xp ~/ 250} · $active',
+                                          style: const TextStyle(
+                                              fontSize: 17,
+                                              height: 1.1,
+                                              fontWeight: FontWeight.w900))),
+                                  const SizedBox(height: 5),
+                                  LinearProgressIndicator(
+                                      value: store.xp % 250 / 250,
+                                      minHeight: 9,
+                                      color: const Color(0xff00924b),
+                                      backgroundColor: const Color(0xffd6d8dc),
+                                      borderRadius: BorderRadius.circular(20)),
+                                ]))),
+                  )),
+                  const SizedBox(width: 10),
+                  const SizedBox(
+                      height: 26,
+                      child:
+                          VerticalDivider(width: 5, color: Color(0xffc4c8cb))),
+                  StreakButton(store: store),
+                  const SizedBox(
+                      height: 26,
+                      child:
+                          VerticalDivider(width: 8, color: Color(0xffc4c8cb))),
+                  Flexible(
+                      flex: 1,
+                      child: TextButton(
+                          style: TextButton.styleFrom(
+                              padding: EdgeInsets.zero,
+                              alignment: Alignment.centerLeft),
+                          onPressed: () => go(3),
+                          child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Image.asset('lib/core/art/coin.png',
+                                        width: 30,
+                                        height: 30,
+                                        cacheWidth: 112,
+                                        excludeFromSemantics: true),
+                                    const SizedBox(width: 4),
+                                    Text('${store.xp}',
+                                        semanticsLabel:
+                                            '${store.xp} XP · Profile',
+                                        style: const TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w900)),
+                                  ])))),
+                ]))));
   }
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-        animation: store,
-        builder: (context, _) => Scaffold(
-          body: SafeArea(
-              child: Center(
-                  child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 520),
-                      child: Stack(fit: StackFit.expand, children: [
-                        IndexedStack(
-                            key: ValueKey(_generation),
-                            index: _index,
-                            children: [
-                              ExplorePage(store: store, go: go),
-                              Padding(
-                                  padding: const EdgeInsets.only(top: 62),
-                                  child: ReportPage(
-                                      store: store, go: go, pick: widget.pick)),
-                              Padding(
-                                  padding: const EdgeInsets.only(top: 62),
-                                  child: MissionsPage(
-                                      store: store,
-                                      pickPhoto: widget.pick,
-                                      go: (i) => go(i, fromMission: true))),
-                              Padding(
-                                  padding: const EdgeInsets.only(top: 62),
-                                  child: RewardsPage(
-                                      key: ValueKey(_bagView),
-                                      store: store,
-                                      go: go)),
-                            ]),
+      animation: store,
+      builder: (context, _) => ColoredBox(
+          color: const Color(0xffeaf3ee),
+          child: Center(
+              child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 520),
+                  child: Scaffold(
+                    body: SafeArea(
+                        child: Stack(fit: StackFit.expand, children: [
+                      IndexedStack(
+                          key: ValueKey(_generation),
+                          index: _index,
+                          children: [
+                            ExplorePage(store: store, go: go),
+                            ReportPage(store: store, go: go, pick: widget.pick),
+                            MissionsPage(
+                                store: store,
+                                go: (i) => go(i, fromMission: true),
+                                pickPhoto: widget.pick,
+                                openCircle: () => go(4)),
+                            Padding(
+                                padding: const EdgeInsets.only(top: 78),
+                                child: RewardsPage(
+                                    key: ValueKey(_bagView),
+                                    store: store,
+                                    go: go)),
+                            CirclePage(store: store, go: go),
+                          ]),
+                      if (_index == 0 || _index == 3)
                         Align(
                             alignment: Alignment.topCenter,
                             child: MediaQuery.withClampedTextScaling(
-                                maxScaleFactor: 1.25, child: _header())),
-                        if (_busy) ...[
-                          const ModalBarrier(
-                              dismissible: false, color: Color(0x22000000)),
-                          const Align(
-                              alignment: Alignment.topCenter,
-                              child: LinearProgressIndicator()),
-                        ],
-                      ])))),
-          bottomNavigationBar: ColoredBox(
-              color: Colors.white,
-              child: Align(
-                  heightFactor: 1,
-                  alignment: Alignment.bottomCenter,
-                  child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 520),
-                      child: NavigationBar(
-                          selectedIndex: _index,
-                          onDestinationSelected: _busy ? null : go,
-                          destinations: const [
-                            NavigationDestination(
-                                icon: Icon(Icons.location_on_outlined),
-                                selectedIcon: Icon(Icons.location_on),
-                                label: 'Explore'),
-                            NavigationDestination(
-                                icon: Icon(Icons.photo_camera_outlined),
-                                selectedIcon: Icon(Icons.photo_camera),
-                                label: 'Report'),
-                            NavigationDestination(
-                                icon: Icon(Icons.forum_outlined),
-                                selectedIcon: Icon(Icons.forum),
-                                label: 'My work'),
-                            NavigationDestination(
-                                icon: Icon(Icons.emoji_events_outlined),
-                                selectedIcon: Icon(Icons.emoji_events),
-                                label: 'Rewards'),
-                          ])))),
-        ),
-      );
+                                maxScaleFactor: 1.18, child: _header())),
+                      if (_busy) ...[
+                        const ModalBarrier(
+                            dismissible: false, color: Color(0x22000000)),
+                        const Align(
+                            alignment: Alignment.topCenter,
+                            child: LinearProgressIndicator()),
+                      ],
+                    ])),
+                    bottomNavigationBar: _Navigation(index: _index, go: go),
+                  )))));
+}
+
+/// Keep the original four feature callbacks stable while placing the camera
+/// at the center and giving the private team view its own destination.
+class _Navigation extends StatelessWidget {
+  const _Navigation({required this.index, required this.go});
+  final int index;
+  final ValueChanged<int> go;
+  @override
+  Widget build(BuildContext context) {
+    final dark = index == 1;
+    return Material(
+        color: dark ? const Color(0xff12231b) : Colors.white,
+        child: SafeArea(
+            top: false,
+            child: DecoratedBox(
+                decoration: BoxDecoration(
+                    border: Border(
+                        top: BorderSide(
+                            color: dark ? Colors.white24 : AppColors.line))),
+                child: MediaQuery.withClampedTextScaling(
+                    maxScaleFactor: 1.18,
+                    child: Row(children: [
+                      for (final item in const [
+                        (0, 'Map', Icons.map_outlined, Icons.map),
+                        (
+                          2,
+                          'Missions',
+                          Icons.outlined_flag_rounded,
+                          Icons.flag_rounded
+                        ),
+                        (1, 'Report', Icons.camera_alt, Icons.camera_alt),
+                        (
+                          4,
+                          'Circle',
+                          Icons.groups_rounded,
+                          Icons.groups_rounded
+                        ),
+                        (
+                          3,
+                          'Profile',
+                          Icons.person_outline_rounded,
+                          Icons.person_rounded
+                        ),
+                      ])
+                        Expanded(child: Builder(builder: (context) {
+                          final selected = item.$1 == index;
+                          final color = dark
+                              ? Colors.white
+                              : selected
+                                  ? const Color(0xff008835)
+                                  : AppColors.ink;
+                          return Semantics(
+                              button: true,
+                              selected: selected,
+                              label: item.$2,
+                              onTap: () => go(item.$1),
+                              excludeSemantics: true,
+                              child: InkResponse(
+                                  key: ValueKey('tab-${item.$1}'),
+                                  onTap: () => go(item.$1),
+                                  child: SizedBox(
+                                      height: 70,
+                                      child: Center(
+                                          child: item.$1 == 1
+                                              ? const CircleAvatar(
+                                                  radius: 27,
+                                                  backgroundColor:
+                                                      AppColors.saffron,
+                                                  child: Icon(
+                                                      Icons.camera_alt_rounded,
+                                                      size: 32,
+                                                      color: Colors.black))
+                                              : Column(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  children: [
+                                                      Icon(
+                                                          selected
+                                                              ? item.$4
+                                                              : item.$3,
+                                                          color: color,
+                                                          size: item.$1 == 4
+                                                              ? 32
+                                                              : 29),
+                                                      FittedBox(
+                                                          fit: BoxFit.scaleDown,
+                                                          child: Text(item.$2,
+                                                              style: TextStyle(
+                                                                  fontSize: 14,
+                                                                  height: 1.22,
+                                                                  fontWeight: selected
+                                                                      ? FontWeight
+                                                                          .w800
+                                                                      : FontWeight
+                                                                          .w600,
+                                                                  color:
+                                                                      color))),
+                                                    ])))));
+                        })),
+                    ])))));
+  }
 }

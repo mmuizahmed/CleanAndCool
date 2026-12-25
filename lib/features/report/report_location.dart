@@ -6,6 +6,7 @@ import '../../core/venue_map.dart';
 
 typedef Pin = ({double lat, double lng});
 const samplePin = (lat: 24.943, lng: 67.045);
+const parkPin = (lat: 24.847, lng: 67.033);
 
 Future<Pin> locateDevice() async {
   if (!await Geolocator.isLocationServiceEnabled()) {
@@ -38,9 +39,14 @@ double? coordinate(String text, double limit) {
 
 /// This diagram covers just the sample venue. Hide pins outside its bounds.
 class SamplePinMap extends StatelessWidget {
-  const SamplePinMap({super.key, required this.pin, required this.onSelect});
+  const SamplePinMap(
+      {super.key,
+      required this.pin,
+      required this.onSelect,
+      this.center = samplePin});
 
   final Pin? pin;
+  final Pin center;
   final ValueChanged<Pin>? onSelect;
   static const _latitudeSpan = .002;
   static const _longitudeSpan = .004;
@@ -48,20 +54,19 @@ class SamplePinMap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final point = pin;
-    final x = point == null
-        ? -1.0
-        : .5 + (point.lng - samplePin.lng) / _longitudeSpan;
+    final x =
+        point == null ? -1.0 : .5 + (point.lng - center.lng) / _longitudeSpan;
     final y =
-        point == null ? -1.0 : .5 - (point.lat - samplePin.lat) / _latitudeSpan;
+        point == null ? -1.0 : .5 - (point.lat - center.lat) / _latitudeSpan;
     final inBounds = x >= 0 && x <= 1 && y >= 0 && y <= 1;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Semantics(
           button: true,
-          label: 'Use the sample Café courtyard pin',
+          label: 'Use the sample venue pin',
           hint: 'Edit the coordinates below to move it.',
-          onTap: onSelect == null ? null : () => onSelect!(samplePin),
+          onTap: onSelect == null ? null : () => onSelect!(center),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(20),
             child: SizedBox(
@@ -87,8 +92,8 @@ class SamplePinMap extends StatelessWidget {
                               1.0,
                             );
                             onSelect!((
-                              lat: samplePin.lat + (.5 - v) * _latitudeSpan,
-                              lng: samplePin.lng + (u - .5) * _longitudeSpan,
+                              lat: center.lat + (.5 - v) * _latitudeSpan,
+                              lng: center.lng + (u - .5) * _longitudeSpan,
                             ));
                           },
                     child: Stack(

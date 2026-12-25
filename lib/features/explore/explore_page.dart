@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../core/store.dart';
 import '../../core/theme.dart';
-import '../../core/venue_map.dart';
+import 'dart:convert';
 
 part 'places.dart';
+part 'park_pins.dart';
 
 class ExplorePage extends StatefulWidget {
   const ExplorePage({super.key, required this.store, required this.go});
@@ -18,6 +19,7 @@ class ExplorePage extends StatefulWidget {
 class _ExplorePageState extends State<ExplorePage> {
   final _camera = TransformationController();
   Store get store => widget.store;
+  List<_Place> get _places => store.parkDemo ? _parkPlaces : _cafePlaces;
   bool _pausing = false;
   String? _error;
 
@@ -110,7 +112,7 @@ class _ExplorePageState extends State<ExplorePage> {
                                   child: Text(r['note'])),
                             const SizedBox(height: 12),
                             Text(
-                                'Report ${id.toUpperCase()} · ${_inVenue(r) ? "Sample map area" : "Outside the sample map"}'),
+                                'Report ${id.toUpperCase()} · ${_inVenue(r, store) ? "Sample map area" : "Outside the sample map"}'),
                             if (store.hot)
                               const Text(
                                   'Demo heat alert · Postpone outdoor work.'),
@@ -123,7 +125,7 @@ class _ExplorePageState extends State<ExplorePage> {
                                 },
                                 icon: const Icon(Icons.arrow_forward),
                                 iconAlignment: IconAlignment.end,
-                                label: const Text('Open in My work')),
+                                label: const Text('Open in Missions')),
                           ])));
             }));
   }
@@ -141,69 +143,73 @@ class _ExplorePageState extends State<ExplorePage> {
     if (result is _Place) _resources(result);
   }
 
+  void _open(Map<String, dynamic> r) {
+    store.focusMission(r['id']);
+    widget.go(2);
+  }
+
   Widget _weather() {
     final hot = store.hot;
     return Material(
+        color: hot ? const Color(0xfffff4e4) : const Color(0xf5ffffff),
         elevation: 3,
-        shadowColor: Colors.black26,
-        borderRadius: BorderRadius.circular(23),
-        color: hot ? const Color(0xfffff0e8) : Colors.white,
-        child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            child: Row(children: [
-              CircleAvatar(
-                  backgroundColor:
-                      hot ? const Color(0xffffdcc5) : const Color(0xffddf7ff),
-                  radius: 19,
-                  child: Icon(
-                      hot ? Icons.wb_sunny_rounded : Icons.wb_twilight_rounded,
-                      color: hot ? const Color(0xffe94d16) : AppColors.blue)),
-              const SizedBox(width: 10),
-              Expanded(
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                    Text(
-                        hot
-                            ? 'Heat warning · 39°C'
-                            : 'No heat alert · 08:00 PKT',
-                        style: TextStyle(
-                            fontSize: 16,
-                            height: 1.25,
-                            fontWeight: FontWeight.w900,
-                            color: hot ? AppColors.alert : AppColors.ink)),
-                    Text(hot ? 'Postpone outdoor work' : 'Cool morning demo',
-                        style: const TextStyle(
-                            fontSize: 13, fontWeight: FontWeight.w600)),
-                    if (_error != null)
-                      Text(_error!,
-                          style: const TextStyle(color: AppColors.alert)),
-                  ])),
-              if (hot)
-                const Text('Demo\n14:00 PKT',
-                    textAlign: TextAlign.right,
-                    style: TextStyle(
-                        color: AppColors.alert,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 11))
-              else
-                TextButton(
-                    onPressed: _pausing ? null : _pause,
-                    style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 4)),
-                    child: Text(_pausing ? 'Saving…' : 'Pause for heat')),
-            ])));
+        shadowColor: Colors.black38,
+        borderRadius: BorderRadius.circular(20),
+        child: InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: hot ? () => _resources() : _pause,
+            child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 7, horizontal: 12),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(hot ? Icons.sunny : Icons.wb_twilight_rounded,
+                      color: hot ? const Color(0xffe1520d) : AppColors.teal,
+                      size: 23),
+                  const SizedBox(width: 9),
+                  Flexible(
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                        Text(
+                            hot
+                                ? 'Heat warning · 39°C'
+                                : 'No heat alert · 08:00 PKT',
+                            style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 14,
+                                height: 1.1,
+                                color: hot ? AppColors.alert : AppColors.ink)),
+                        Text(
+                            hot
+                                ? 'Postpone outdoor work'
+                                : _pausing
+                                    ? 'Saving…'
+                                    : 'Pause for heat',
+                            style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 12,
+                                height: 1.3)),
+                        if (_error != null)
+                          Text(_error!,
+                              style: const TextStyle(color: AppColors.alert))
+                      ])),
+                  const SizedBox(width: 9),
+                  Text(hot ? 'Demo\n14:00 PKT' : 'Demo',
+                      textAlign: TextAlign.right,
+                      style: const TextStyle(
+                          fontSize: 11,
+                          height: 1.1,
+                          fontWeight: FontWeight.w700)),
+                ]))));
   }
 
-  Widget _map(double width, double height) {
-    final inView = store.reports.where(_inVenue).toList();
-    // Keep place labels readable when two pins share a patch of the diagram.
+  Widget _map(double w, double h) {
     final clusters = <Offset, List<Map<String, dynamic>>>{};
-    for (final r in inView) {
+    for (final r in store.reports.where((r) => _inVenue(r, store))) {
       final point = Offset(
-        width * (.30 + (r['lng'] - 67.045) * 100),
-        height * (.665 - (r['lat'] - 24.943) * 160),
-      );
+          w * (.72 + (r['lng'] - (store.parkDemo ? 67.033 : 67.045)) * 80),
+          h * (.44 - (r['lat'] - (store.parkDemo ? 24.847 : 24.943)) * 120));
       final key =
           clusters.keys.where((k) => (k - point).distance < 70).firstOrNull;
       (clusters[key ?? point] ??= []).add(r);
@@ -211,85 +217,173 @@ class _ExplorePageState extends State<ExplorePage> {
     return InteractiveViewer(
         key: const ValueKey('venue-viewer'),
         transformationController: _camera,
-        boundaryMargin: const EdgeInsets.all(100),
         minScale: 1,
         maxScale: 3,
-        panEnabled: true,
-        child: Stack(clipBehavior: Clip.none, children: [
-          const Positioned.fill(
-              left: -100,
-              right: -100,
-              top: -100,
-              bottom: -100,
-              child: VenueMap()),
-          if (height >= 550 &&
-              MediaQuery.textScalerOf(context).scale(16) <= 20) ...[
+        child: Stack(fit: StackFit.expand, children: [
+          Image.asset('lib/core/art/park.png',
+              fit: BoxFit.cover,
+              alignment: Alignment.topCenter,
+              excludeFromSemantics: true),
+          if (h >= 570 && MediaQuery.textScalerOf(context).scale(16) <= 20) ...[
+            Positioned(
+                left: w * .51 - 72,
+                top: h * .59 - 69,
+                child: _Mascot(onTap: () => widget.go(4))),
             for (final e in clusters.entries)
               Positioned(
-                  left: e.key.dx - 54,
-                  top: e.key.dy - 40,
-                  width: 108,
-                  child: _MapMarker(
-                    label: e.value.length == 1
-                        ? e.value.first['title']
-                        : '${e.value.length} missions',
-                    icon: _status(e.value.first, store).$3,
-                    color: const Color(0xff8451ee),
-                    onTap: () => e.value.length == 1
-                        ? _details(e.value.first['id'])
-                        : _search(),
-                  )),
+                  left: e.key.dx - 38,
+                  top: e.key.dy - 50,
+                  child: _Pin(
+                      label: e.value.length == 1
+                          ? e.value.first['title']
+                          : '${e.value.length} missions',
+                      kind: _Kind.bag,
+                      onTap: () => e.value.length == 1
+                          ? _open(e.value.first)
+                          : _search())),
             Positioned(
-                left: width * .52 - 42,
-                top: height * .495 - 54,
-                width: 84,
-                child: Semantics(
-                    label: 'Demo avatar · No live tracking',
-                    button: true,
-                    child: GestureDetector(
-                        onTap: () => widget.go(2),
-                        child: Column(children: [
-                          DecoratedBox(
-                              decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  boxShadow: [
-                                    BoxShadow(
-                                        color: Color(0x500D8AFF),
-                                        blurRadius: 25,
-                                        spreadRadius: 10)
-                                  ]),
-                              child: Image.asset(
-                                  'lib/core/avatars/${store.userId}.png',
-                                  height: 94,
-                                  cacheHeight: 300,
-                                  excludeFromSemantics: true)),
-                          _MapLabel(store.userId == 'muiz' ? 'Muiz' : 'Sara'),
-                        ])))),
-            for (final p in _places)
-              Positioned(
-                  left: width * (p == _places.first ? .21 : .79) - 50,
-                  top: height * (p == _places.first ? .355 : .37) - 20,
-                  width: 100,
-                  child: _MapMarker(
-                      label: p.label,
-                      icon: p.icon,
-                      color: p.color,
-                      onTap: () => _resources(p))),
-          ],
+                left: w * .19 - 31,
+                top: h * .39 - 38,
+                child: _Pin(
+                    label: 'Water',
+                    kind: _Kind.water,
+                    onTap: () => _resources(_places.first))),
+            Positioned(
+                left: w * .874 - 31,
+                top: h * .55 - 38,
+                child: _Pin(
+                    label: 'Shade',
+                    kind: _Kind.shade,
+                    onTap: () => _resources(_places.last))),
+            Positioned(
+                left: w * .21 - 27,
+                top: h * .618 - 28,
+                child: Tooltip(
+                    message: 'All missions',
+                    child: _Pin(
+                        label: 'Mission list',
+                        kind: _Kind.flag,
+                        onTap: _search))),
+          ]
         ]));
+  }
+
+  Widget _tray() {
+    final r = store.reports.firstOrNull;
+    final park = r?['id'] == 'r2' && r?['title'] == 'Frere Hall Garden';
+    final preview = r?['photo'] as String? ?? '';
+    final hasImage = preview.startsWith('/9j/');
+    final title = r?['title'] ?? 'No missions yet';
+    final status =
+        r == null ? 'Report a site to start a mission' : _status(r, store).$1;
+    return GestureDetector(
+        onVerticalDragEnd: (d) {
+          if ((d.primaryVelocity ?? 0) < -30) _search();
+        },
+        child: Material(
+            color: Colors.white,
+            elevation: 7,
+            shadowColor: Colors.black54,
+            borderRadius: BorderRadius.circular(28),
+            child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 11),
+                child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      InkWell(
+                          onTap: _search,
+                          child: Row(children: [
+                            Expanded(
+                                child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                  DecoratedBox(
+                                      decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(20),
+                                          gradient: const LinearGradient(
+                                              colors: [
+                                                Color(0xff98f5a0),
+                                                Color(0xff4de878)
+                                              ])),
+                                      child: const Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 11, vertical: 3),
+                                          child: Text('NEARBY MISSION',
+                                              style: TextStyle(
+                                                  fontSize: 12,
+                                                  height: 1.14,
+                                                  fontWeight:
+                                                      FontWeight.w900)))),
+                                  const SizedBox(height: 4),
+                                  Text(title,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: 27,
+                                          letterSpacing: -1,
+                                          height: 1.12)),
+                                  const SizedBox(height: 3),
+                                  Text(
+                                      park && r!['status'] == 'open'
+                                          ? '350 m away   •   ${r['members'].length} joined'
+                                          : status,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                          fontSize: 15,
+                                          height: 1.1,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xff394840))),
+                                ])),
+                            const SizedBox(width: 5),
+                            ClipOval(
+                                child: SizedBox.square(
+                                    dimension: 76,
+                                    child: hasImage
+                                        ? _thumbnail(preview)
+                                        : Image.asset('lib/core/art/garden.png',
+                                            fit: BoxFit.cover,
+                                            alignment: const Alignment(0, -.83),
+                                            cacheWidth: 260,
+                                            excludeFromSemantics: true))),
+                          ])),
+                      const SizedBox(height: 8),
+                      FilledButton(
+                          onPressed:
+                              r == null ? () => widget.go(1) : () => _open(r),
+                          style: FilledButton.styleFrom(
+                              minimumSize: const Size(48, 46)),
+                          child: Text(
+                              r == null ? 'Report a site' : 'View mission')),
+                    ]))));
+  }
+
+  Widget _thumbnail(String value) {
+    try {
+      return Image.memory(base64Decode(value),
+          fit: BoxFit.cover,
+          cacheWidth: 190,
+          errorBuilder: (_, __, ___) => const Icon(Icons.place));
+    } on FormatException {
+      return const Icon(Icons.place);
+    }
   }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
       listenable: store,
       builder: (context, _) => LayoutBuilder(builder: (context, bounds) {
-            final large = MediaQuery.textScalerOf(context).scale(16) > 20;
-            final small = bounds.maxHeight < 550 || large;
+            final small = bounds.maxHeight < 570 ||
+                MediaQuery.textScalerOf(context).scale(16) > 20;
             return Stack(fit: StackFit.expand, children: [
               _map(bounds.maxWidth, bounds.maxHeight),
               if (small)
                 Positioned.fill(
-                    top: 66,
+                    top: 78,
                     child: SingleChildScrollView(
                         padding: const EdgeInsets.all(12),
                         child: Column(children: [
@@ -319,148 +413,54 @@ class _ExplorePageState extends State<ExplorePage> {
                               ])),
                         ])))
               else ...[
-                Positioned(top: 68, left: 14, right: 14, child: _weather()),
                 Positioned(
-                    right: 14,
-                    bottom: 154,
-                    child: Column(children: [
-                      _round(Icons.search, 'Search places', _search),
-                      const SizedBox(height: 8),
-                      _round(Icons.my_location_rounded, 'Recenter sample map',
-                          () => _camera.value = Matrix4.identity()),
-                    ])),
+                    top: 83,
+                    left: 14,
+                    right: 72,
+                    child: Align(
+                        alignment: Alignment.centerLeft, child: _weather())),
+                Positioned(
+                    top: 83,
+                    right: 13,
+                    child: Material(
+                        shape: const CircleBorder(),
+                        elevation: 4,
+                        color: Colors.white,
+                        child: ValueListenableBuilder(
+                            valueListenable: _camera,
+                            builder: (ctx, matrix, _) {
+                              final zoomed = matrix.getMaxScaleOnAxis() > 1.01;
+                              return IconButton(
+                                  tooltip: zoomed
+                                      ? 'Recenter sample map'
+                                      : 'Search places',
+                                  onPressed: zoomed
+                                      ? () => _camera.value = Matrix4.identity()
+                                      : _search,
+                                  icon: Icon(
+                                      zoomed
+                                          ? Icons.my_location
+                                          : Icons.search_rounded,
+                                      size: 26));
+                            }))),
                 Positioned(
                     left: 12,
-                    bottom: 150,
+                    bottom: 180,
                     child: IgnorePointer(
-                        child: _MapLabel('Sample map · Demo data'))),
-                Positioned(left: 0, right: 0, bottom: 0, child: _tray()),
+                        child: DecoratedBox(
+                            decoration: BoxDecoration(
+                                color: Colors.black.withAlpha(165),
+                                borderRadius: BorderRadius.circular(18)),
+                            child: const Padding(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 3),
+                                child: Text('Demo map',
+                                    style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 11)))))),
+                Positioned(left: 10, right: 10, bottom: 7, child: _tray()),
               ]
             ]);
           }));
-
-  Widget _round(IconData icon, String tip, VoidCallback action) => Material(
-      shape: const CircleBorder(),
-      elevation: 3,
-      shadowColor: Colors.black38,
-      color: Colors.white,
-      child: IconButton(
-          tooltip: tip, onPressed: action, icon: Icon(icon, size: 25)));
-
-  Widget _tray() => GestureDetector(
-      onVerticalDragEnd: (d) {
-        if ((d.primaryVelocity ?? 0) < -50) _search();
-      },
-      child: Material(
-          color: Colors.white,
-          elevation: 9,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-          child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
-              child: Column(children: [
-                Center(
-                    child: Container(
-                        width: 38,
-                        height: 4,
-                        decoration: BoxDecoration(
-                            color: const Color(0xffdadce1),
-                            borderRadius: BorderRadius.circular(8)))),
-                Row(children: [
-                  Expanded(
-                      child: InkWell(
-                          onTap: _search,
-                          borderRadius: BorderRadius.circular(20),
-                          child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 7, vertical: 12),
-                              child: Row(children: [
-                                const Expanded(
-                                    child: Text('Explore Karachi',
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                            fontSize: 20,
-                                            fontWeight: FontWeight.w900,
-                                            letterSpacing: -.6))),
-                                const Icon(Icons.keyboard_arrow_up_rounded),
-                              ])))),
-                  IconButton(
-                      tooltip: 'Water and shade',
-                      onPressed: () => _resources(),
-                      icon: const Icon(Icons.water_drop_outlined,
-                          color: AppColors.blue)),
-                  IconButton.filled(
-                      tooltip: 'Report a site',
-                      style: IconButton.styleFrom(
-                          backgroundColor: AppColors.saffron,
-                          foregroundColor: AppColors.ink),
-                      onPressed: () => widget.go(1),
-                      icon: const Icon(Icons.add_a_photo_outlined)),
-                ]),
-                if (store.reports.isEmpty)
-                  ListTile(
-                      title: const Text('No missions yet'),
-                      onTap: () => widget.go(1))
-                else
-                  _MissionRow(store.reports.first, store,
-                      onTap: () => _details(store.reports.first['id'])),
-              ]))));
-}
-
-class _MapLabel extends StatelessWidget {
-  const _MapLabel(this.title);
-  final String title;
-  @override
-  Widget build(BuildContext context) => Material(
-      elevation: 2,
-      shadowColor: Colors.black45,
-      shape: const StadiumBorder(),
-      color: Colors.white,
-      child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 8),
-          child: Text(title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                  fontSize: 11.5, fontWeight: FontWeight.w800, height: 1.2))));
-}
-
-class _MapMarker extends StatelessWidget {
-  const _MapMarker(
-      {required this.label,
-      required this.icon,
-      required this.color,
-      required this.onTap});
-  final String label;
-  final IconData icon;
-  final Color color;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) => Semantics(
-      button: true,
-      child: GestureDetector(
-          onTap: onTap,
-          behavior: HitTestBehavior.opaque,
-          child: Column(children: [
-            Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                    color: color,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white, width: 3),
-                    boxShadow: [
-                      BoxShadow(
-                          color: color.withAlpha(85),
-                          blurRadius: 16,
-                          spreadRadius: 5),
-                      const BoxShadow(
-                          color: Colors.black26,
-                          blurRadius: 4,
-                          offset: Offset(0, 2))
-                    ]),
-                child: Icon(icon, color: Colors.white, size: 25)),
-            const SizedBox(height: 3),
-            _MapLabel(label),
-          ])));
 }

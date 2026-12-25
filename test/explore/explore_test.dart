@@ -73,14 +73,15 @@ void main() {
     await t.enterText(find.byType(TextField), 'café');
     await t.pumpAndSettle();
     await tap(t, find.text('Café courtyard').last);
-    await tap(t, find.text('Open in My work'));
+    await tap(t, find.text('Open in Missions'));
     expect(store.focusedMissionId, 'r1');
-    await tap(t, find.byTooltip('Report a site'));
-    expect(tabs, [2, 1]);
+    expect(tabs, [2]);
     await store
         .restore({'hot': true, 'userId': 'muiz', 'reports': [], 'bags': []});
     await t.pumpAndSettle();
     expect(find.text('No missions yet'), findsOneWidget);
+    await tap(t, find.text('Report a site'));
+    expect(tabs, [2, 1]);
     expect(t.takeException(), isNull);
   });
   testWidgets('enlarged text still exposes amenity details and navigation',
