@@ -17,6 +17,7 @@ class ReportPage extends StatefulWidget {
     super.key,
     required this.store,
     required this.go,
+    this.cameraRequest = 0,
     this.pick = pickEvidence,
     this.locate = locateDevice,
     this.crop = cropEvidence,
@@ -25,6 +26,9 @@ class ReportPage extends StatefulWidget {
 
   final Store store;
   final ValueChanged<int> go;
+
+  /// Increments on an explicit tap, including taps on the already selected tab.
+  final int cameraRequest;
   final Future<String?> Function(ImageSource) pick;
   final Future<Pin> Function() locate;
   final Future<String> Function(String) crop;
@@ -59,6 +63,18 @@ class _ReportPageState extends State<ReportPage> {
   bool _analysisUnavailable = false;
 
   bool get _ready => _task == null;
+
+  @override
+  void didUpdateWidget(ReportPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.cameraRequest == oldWidget.cameraRequest || !_ready) return;
+    // IndexedStack keeps this page mounted through tab changes and app resumes.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_ready) return;
+      _scroll.jumpTo(0);
+      _pick(ImageSource.camera);
+    });
+  }
 
   Pin? get _pin {
     final lat = coordinate(_lat.text, 90);
@@ -279,8 +295,11 @@ class _ReportPageState extends State<ReportPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (preview == null)
-                    SizedBox(
-                      height: bounds.maxHeight.clamp(470.0, double.infinity),
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight:
+                            bounds.maxHeight.clamp(470.0, double.infinity),
+                      ),
                       child: CameraPreview(
                         userId: widget.store.userId,
                         pin: _pin == _center ? _venue : _source,

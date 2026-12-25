@@ -7,6 +7,7 @@ import 'package:clean_and_cool/core/theme.dart';
 import 'package:clean_and_cool/features/report/report_location.dart';
 import 'package:clean_and_cool/features/report/report_page.dart';
 import 'package:clean_and_cool/features/report/suggestions.dart';
+import 'package:clean_and_cool/main.dart' show CleanAndCoolApp;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -101,7 +102,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets(
-      'park preview stays out of evidence and After opens the lead mission',
+      'report picker has no park placeholder and After opens the lead mission',
       (tester) async {
     final store = Store(parkDemo: true);
     final tabs = <int>[];
@@ -116,7 +117,9 @@ void main() {
       },
     );
     expect(find.text('SaafCircle'), findsOneWidget);
-    expect(find.text('Demo preview'), findsOneWidget);
+    expect(find.text('Demo preview'), findsNothing);
+    expect(
+        find.image(const AssetImage('lib/core/art/garden.png')), findsNothing);
     expect(sources, isEmpty);
     await tester.tap(find.byTooltip('Quick tips'));
     await tester.pumpAndSettle();
@@ -139,6 +142,66 @@ void main() {
     expect(tabs, [2]);
     expect(store.focusedMissionId, 'r2');
   });
+
+  testWidgets(
+    'Android center tab opens the camera once per tap and can retry after cancel',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final store = Store(parkDemo: true);
+      await store.load();
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 740);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+
+      final sources = <ImageSource>[];
+      final firstCapture = Completer<String?>();
+      await tester.pumpWidget(CleanAndCoolApp(
+        store: store,
+        pick: (source) async {
+          sources.add(source);
+          if (source == ImageSource.gallery) return null;
+          if (!firstCapture.isCompleted) return firstCapture.future;
+          return _jpeg;
+        },
+      ));
+      await tester.pumpAndSettle();
+      expect(sources, isEmpty);
+      for (final tab in [2, 3, 4, 0]) {
+        await tester.tap(find.byKey(ValueKey('tab-$tab')));
+        await tester.pumpAndSettle();
+      }
+      expect(sources, isEmpty);
+
+      final camera = find.byKey(const ValueKey('tab-1'));
+      await tester.tap(camera);
+      await tester.pump();
+      expect(sources, [ImageSource.camera]);
+      await tester.tap(camera);
+      await tester.pump();
+      expect(sources, [ImageSource.camera]);
+
+      firstCapture.complete(null);
+      await tester.pumpAndSettle();
+      await store.setHot(false);
+      await tester.pumpAndSettle();
+      expect(sources, [ImageSource.camera]);
+      expect(find.text('Retake'), findsNothing);
+      await _tap(tester, 'Gallery');
+      expect(sources, [ImageSource.camera, ImageSource.gallery]);
+
+      await tester.tap(camera);
+      await tester.pumpAndSettle();
+      expect(find.text('Retake'), findsOneWidget);
+      await store.setHot(true);
+      await tester.pumpAndSettle();
+      expect(sources,
+          [ImageSource.camera, ImageSource.gallery, ImageSource.camera]);
+      expect(find.text('Retake'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.android),
+  );
 
   testWidgets('cancel, denied camera and oversized retake keep the draft', (
     tester,

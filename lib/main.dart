@@ -111,6 +111,7 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
   int _index = 0;
   int _generation = 0;
   int _bagView = 0;
+  int _cameraRequest = 0;
   bool _busy = false;
   bool _conflict = false;
   int? _savedRevision;
@@ -145,6 +146,13 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
     _midnight?.cancel();
     if (widget.sync == null) _sync.close();
     super.dispose();
+  }
+
+  void _selectTab(int index) {
+    if (_busy) return;
+    // Only the camera button requests capture. Report links still allow Gallery.
+    if (index == 1) _cameraRequest++;
+    go(index);
   }
 
   void go(int index, {bool fromMission = false}) {
@@ -401,7 +409,11 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
                           index: _index,
                           children: [
                             ExplorePage(store: store, go: go),
-                            ReportPage(store: store, go: go, pick: widget.pick),
+                            ReportPage(
+                                store: store,
+                                go: go,
+                                pick: widget.pick,
+                                cameraRequest: _cameraRequest),
                             MissionsPage(
                                 store: store,
                                 go: (i) => go(i, fromMission: true),
@@ -428,7 +440,8 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
                             child: LinearProgressIndicator()),
                       ],
                     ])),
-                    bottomNavigationBar: _Navigation(index: _index, go: go),
+                    bottomNavigationBar:
+                        _Navigation(index: _index, go: _selectTab),
                   )))));
 }
 
@@ -461,7 +474,7 @@ class _Navigation extends StatelessWidget {
                           Icons.outlined_flag_rounded,
                           Icons.flag_rounded
                         ),
-                        (1, 'Report', Icons.camera_alt, Icons.camera_alt),
+                        (1, 'Camera', Icons.camera_alt, Icons.camera_alt),
                         (
                           4,
                           'Circle',
