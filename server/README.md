@@ -17,3 +17,34 @@ Put the generated value in the local `.env` as `DEMO_TOKEN`. Set `MONGODB_URI` i
 - The token gates access to the demo. Anyone with it can replace the whole snapshot. Roles, history and weighing are simulated. No production authentication, adversarial state-transition checks or reward payments. Use synthetic records only. Clear the demo database and local cache after judging.
 
 The automated test uses a collection double and real loopback HTTP. To check live persistence, save a snapshot, restart Node and confirm GET returns the same version and receipt.
+
+## Flutter round trip on a disposable database
+
+Use a local MongoDB instance and the ignored `.env` described above. Keep the regular API stopped during this check. From the repository root, create a second ignored file named `server/.env.flutter.json` with only `API_BASE` set to `http://127.0.0.1:8787` and `DEMO_TOKEN` set to the same temporary value as the server. Never copy the MongoDB URI or Gemini configuration into that file.
+
+In a first terminal, run the single-use test service. Choose a fresh numeric suffix for each pair of tests.
+
+```sh
+cd server
+node --env-file=.env rehearsal.mjs cc_test_123456
+```
+
+In a second terminal, at the repository root, run the save phase.
+
+```sh
+flutter test --dart-define-from-file=server/.env.flutter.json --dart-define=REHEARSAL_PHASE=save test/integration/live_demo.dart
+```
+
+Restart the test service with the same database name, then run the restore phase.
+
+```sh
+flutter test --dart-define-from-file=server/.env.flutter.json --dart-define=REHEARSAL_PHASE=restore test/integration/live_demo.dart
+```
+
+The service closes after the successful write or read. Restore checks the stale-write conflict, accented landmark, rejected grams, active user and 190 XP receipt. Remove the disposable database after testing.
+
+## Rehearsal controls
+
+Start the regular service with `npm start` in this directory. From the sibling runner described in [the setup guide](../INSTRUCTIONS.md), add `--dart-define-from-file=PATH_TO_THE_PRIVATE_JSON` to `flutter run -d chrome`. Only run this build on the trusted rehearsal computer. Omit the flag for local-only mode.
+
+Tap the avatar in Map or Profile for Save demo and Restore demo. Both are explicit actions. The v1 service saves the reports and bag ledger. Safety stops, verification-day streak history and site rechecks are device-only and stay associated with matching reports when restoring. Reset clears the device copy. Temporary Circle reactions and notes stay in the current session.
